@@ -106,17 +106,13 @@
   --font-lead-letter-spacing: 0px;
   --font-link-family: "Instrument Sans";
   --font-link-weight: 600;
-  --font-link-line-height: 1.2;
-  --font-link-letter-spacing: 0px;
   --font-overline-family: "Instrument Sans";
   --font-overline-weight: 600;
   --font-overline-size: 13px;
   --font-overline-line-height: 1.23;
   --font-overline-letter-spacing: 1.04px;
   --font-quiet-family: "Instrument Sans";
-  --font-quiet-weight: 400;
-  --font-quiet-line-height: 1.2;
-  --font-quiet-letter-spacing: 0px;
+  --font-quiet-weight: 700;
   --font-small-family: "Instrument Sans";
   --font-small-weight: 400;
   --font-small-size: 15px;
@@ -124,8 +120,6 @@
   --font-small-letter-spacing: 0px;
   --font-strong-family: "Instrument Sans";
   --font-strong-weight: 600;
-  --font-strong-line-height: 1.2;
-  --font-strong-letter-spacing: 0px;
   --font-title-1-family: "Instrument Sans";
   --font-title-1-weight: 700;
   --font-title-1-size: 92px;
@@ -138,8 +132,6 @@
   --font-title-2-letter-spacing: -1.96px;
   --font-was-family: "Instrument Sans";
   --font-was-weight: 400;
-  --font-was-line-height: 1.2;
-  --font-was-letter-spacing: 0px;
 }
 
 [data-theme="dark"] {
@@ -325,8 +317,6 @@
 .text-link {
   font-family: var(--font-link-family);
   font-weight: var(--font-link-weight);
-  line-height: var(--font-link-line-height);
-  letter-spacing: var(--font-link-letter-spacing);
   text-decoration-line: underline;
 }
 
@@ -344,8 +334,6 @@
 .text-quiet {
   font-family: var(--font-quiet-family);
   font-weight: var(--font-quiet-weight);
-  line-height: var(--font-quiet-line-height);
-  letter-spacing: var(--font-quiet-letter-spacing);
 }
 
 .text-small {
@@ -361,8 +349,6 @@
 .text-strong {
   font-family: var(--font-strong-family);
   font-weight: var(--font-strong-weight);
-  line-height: var(--font-strong-line-height);
-  letter-spacing: var(--font-strong-letter-spacing);
 }
 
 .text-title-1 {
@@ -392,7 +378,5 @@
 .text-was {
   font-family: var(--font-was-family);
   font-weight: var(--font-was-weight);
-  line-height: var(--font-was-line-height);
-  letter-spacing: var(--font-was-letter-spacing);
   text-decoration-line: line-through;
 }

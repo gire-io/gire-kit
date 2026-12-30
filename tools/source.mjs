@@ -77,7 +77,7 @@ export const TYPE = [
   ['Code', 14, 22, 500, 0, 'none', 'Code and file names, tabular figures (no mono face: one family for everything).', { figures: 'tabular-lining' }],
 ];
 export const CHAR = [
-  ['Quiet', { fill: 'Text muted' }, 'The grey second half of a headline: "Your design, in sync."'],
+  ['Quiet', { weight: 700, fill: 'Text muted' }, 'The grey second half of a headline: "Your design, in sync."'],
   ['Strong', { weight: 600 }, 'A few words in a paragraph.'],
   ['Link', { weight: 600, underline: true }, 'Links inside running text.'],
   ['Was', { strike: true, fill: 'Text muted' }, 'The old price.'],

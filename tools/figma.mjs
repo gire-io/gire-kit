@@ -20,9 +20,20 @@ export function walkInPage(rootSel) {
     go(el, null);
     return { s, runs };
   }
+  // how the element takes its size, in Figma's words. Hug: as large as what is in it; fill: stretched by its row; else fixed
+  function sizing(el, cs, b) {
+    const pcs = getComputedStyle(el.parentElement), row = el.parentElement.dataset.auto && pcs.display === 'flex', col = pcs.flexDirection === 'column';
+    const grow = +cs.flexGrow > 0, wide = cs.alignSelf === 'stretch';
+    const natural = (p) => { const was = el.getAttribute('style'); el.style.cssText += `;flex:none;align-self:flex-start;${p}:max-content`; const v = el.getBoundingClientRect()[p]; if (was === null) el.removeAttribute('style'); else el.setAttribute('style', was); return v; };
+    const one = (p, main) => (row && (main ? grow : wide) ? 'FILL' : (el.dataset.auto || el.dataset.n === 'TEXT') && Math.abs(natural(p) - b[p]) < 0.6 ? 'HUG' : 'FIXED');
+    return { sh: one('width', !col), sv: el.dataset.n === 'TEXT' ? 'HUG' : one('height', col) };
+  }
   function walk(el) {
     const b = el.getBoundingClientRect(), cs = getComputedStyle(el), d = el.dataset;
     const o = { n: d.n, name: d.name || '', x: num(b.left - R.left), y: num(b.top - R.top), w: num(b.width), h: num(b.height), fill: d.fill || '', stroke: d.stroke || '', sw: +(d.sw || 0), radius: num(cs.borderTopLeftRadius), clip: cs.overflow === 'hidden', comp: d.comp || '', auto: d.auto ? JSON.parse(d.auto) : null, kids: [] };
+    // padding as drawn here (a board may widen a component's own), less the border: Figma counts it inside
+    if (o.auto) o.auto.padding = ['Top', 'Right', 'Bottom', 'Left'].map((k) => num(cs['padding' + k]) + (o.sw ? num(cs['border' + k + 'Width']) : 0));
+    Object.assign(o, sizing(el, cs, b));
     if (o.radius > Math.min(o.w, o.h) / 2) o.radius = Math.min(o.w, o.h) / 2;
     if (o.n === 'TEXT') {
       Object.assign(o, textOf(el), { style: d.style, align: cs.textAlign });
@@ -80,6 +91,7 @@ export function toFigma(tree, board, boardNo) {
     relativeTransform: [[1, 0, Math.round((o.x - ox) * 100) / 100], [0, 1, Math.round((o.y - oy) * 100) / 100]],
     size: { x: o.w, y: o.h },
     absoluteBoundingBox: { x: o.x, y: o.y, width: o.w, height: o.h },
+    ...(o.sh ? { layoutSizingHorizontal: o.sh, layoutSizingVertical: o.sv } : {}),
     fills: o.fill ? [paint(o.fill)] : [], strokes: o.stroke && o.sw ? [paint(o.stroke)] : [], strokeWeight: o.sw || 1,
   });
   function node(o, ox, oy) {
@@ -90,7 +102,7 @@ export function toFigma(tree, board, boardNo) {
       const [, size, lh, w, ls, tcase] = t;
       const n = Object.assign(base(o, 'TEXT', id, ox, oy), { characters: o.s });
       n.fills = [paint(o.fill)]; n.strokes = [];
-      n.style = { fontFamily: FAMILY, fontPostScriptName: null, fontStyle: WEIGHT_NAMES[w], fontWeight: w, fontSize: size, textAlignHorizontal: { left: 'LEFT', start: 'LEFT', right: 'RIGHT', end: 'RIGHT', center: 'CENTER' }[o.align] || 'LEFT', textAlignVertical: 'TOP', letterSpacing: Math.round(ls * size * 100) / 100, lineHeightPx: lh, lineHeightUnit: 'PIXELS', textAutoResize: 'WIDTH_AND_HEIGHT' };
+      n.style = { fontFamily: FAMILY, fontPostScriptName: null, fontStyle: WEIGHT_NAMES[w], fontWeight: w, fontSize: size, textAlignHorizontal: { left: 'LEFT', start: 'LEFT', right: 'RIGHT', end: 'RIGHT', center: 'CENTER' }[o.align] || 'LEFT', textAlignVertical: 'TOP', letterSpacing: Math.round(ls * size * 100) / 100, lineHeightPx: lh, lineHeightUnit: 'PIXELS', textAutoResize: o.sh === 'HUG' ? 'WIDTH_AND_HEIGHT' : 'HEIGHT' };
       if (tcase === 'upper') n.style.textCase = 'UPPER';
       n.styles = { text: styleId(o.style) };
       styles[styleId(o.style)] = { key: key('text/' + o.style), name: o.style, styleType: 'TEXT', remote: false, description: t[6] };
