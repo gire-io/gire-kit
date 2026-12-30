@@ -164,7 +164,7 @@ for (const [tone, [bg, fg, st, txt]] of Object.entries(TAG)) add(`Tag/Tone=${ton
 function field(state, kind) {
   const err = state === 'Error', dis = state === 'Disabled', foc = state === 'Focus' || state === 'Open';
   const box = { gap: 10, padding: [13, 16, 13, 16], alignItems: 'center', justify: 'space-between', width: 'fill', fill: dis ? 'Surface soft' : 'Surface', stroke: err ? 'Error text' : foc ? 'Focus' : dis ? 'Line' : 'Line strong', strokeWeight: foc ? 2.5 : 1.5, radius: 12 };
-  const val = kind === 'Select' ? 'Coated (FOGRA39)' : state === 'Default' || dis ? 'gire-io/brand-kit' : state === 'Error' ? 'gire-io/brand kit' : 'gire-io/brand-kit';
+  const val = kind === 'Select' ? 'Coated (FOGRA39)' : state === 'Default' || dis ? 'gire-io/gire-kit' : state === 'Error' ? 'gire-io/gire kit' : 'gire-io/gire-kit';
   const inner = [T('Value', val, 'Body', dis ? 'Text muted' : 'Text', { width: 'fill' })];
   if (kind === 'Select') inner.push(IC('Chevron', 'chevron-down', 20, dis ? 'Text muted' : 'Text'));
   const help = err ? 'A repository name has no spaces.' : kind === 'Select' ? 'The print profile of the whole kit.' : 'Owner and name, as on GitHub.';

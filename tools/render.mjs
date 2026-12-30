@@ -41,7 +41,7 @@ function svg(w, h, draw, fill, cls) {
   const sx = draw.w ? w / draw.w : 1, sy = draw.h ? h / draw.h : 1;
   const tr = sx !== 1 || sy !== 1 ? ` transform="scale(${+sx.toFixed(4)} ${+sy.toFixed(4)})"` : '';
   const paths = draw.p.map((p) => `<path d="${p.d}"${p.e ? ' fill-rule="evenodd"' : ''} style="fill:${cvar(p.c || fill)}"${p.c ? ` data-fill="${esc(p.c)}"` : ` data-fill="${esc(fill)}"`}/>`).join('');
-  return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><g${tr}>${paths}</g></svg>`;
+  return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block" aria-hidden="true"><g${tr}>${paths}</g></svg>`;
 }
 
 // node -> html. cls: the class path; texts: overrides in order (an instance's texts)
