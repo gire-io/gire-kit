@@ -1,0 +1,398 @@
+/* Generated from the kit (tokens.json). Do not edit: changes come from Figma, InDesign or Illustrator. */
+:root {
+  --color-accent: var(--color-brand-lime);
+  --color-accent-inverse: var(--color-brand-lime);
+  --color-accent-soft: var(--color-brand-lime-pith);
+  --color-badge-yellow: #ffd84d;
+  --color-brand-ink: #14110d;
+  --color-brand-lime: #8ccf2c;
+  --color-brand-lime-pith: #eff8e1;
+  --color-brand-lime-pulp: #bce385;
+  --color-brand-paper: #ffffff;
+  --color-code-muted: var(--color-neutral-400);
+  --color-code-surface: var(--color-brand-ink);
+  --color-code-text: var(--color-brand-paper);
+  --color-error: var(--color-state-error);
+  --color-error-text: var(--color-state-error-deep);
+  --color-focus: var(--color-brand-ink);
+  --color-info: var(--color-state-info);
+  --color-line: var(--color-neutral-200);
+  --color-line-strong: var(--color-brand-ink);
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e6e6e6;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-600: #5c5c5c;
+  --color-neutral-800: #2a2a2a;
+  --color-neutral-900: #222222;
+  --color-neutral-950: #151515;
+  --color-on-accent: var(--color-brand-ink);
+  --color-state-error: #ff5a5f;
+  --color-state-error-deep: #c4232b;
+  --color-state-info: #8fb8ff;
+  --color-success: var(--color-brand-lime);
+  --color-surface: var(--color-brand-paper);
+  --color-surface-inverse: var(--color-brand-ink);
+  --color-surface-inverse-hover: var(--color-neutral-900);
+  --color-surface-soft: var(--color-neutral-100);
+  --color-text: var(--color-brand-ink);
+  --color-text-inverse: var(--color-brand-paper);
+  --color-text-inverse-muted: var(--color-neutral-400);
+  --color-text-muted: var(--color-neutral-600);
+  --color-warning: var(--color-badge-yellow);
+  --font-badge-family: "Instrument Sans";
+  --font-badge-weight: 700;
+  --font-badge-size: 12px;
+  --font-badge-line-height: 1.17;
+  --font-badge-letter-spacing: 0.72px;
+  --font-body-family: "Instrument Sans";
+  --font-body-weight: 400;
+  --font-body-size: 17px;
+  --font-body-line-height: 1.53;
+  --font-body-letter-spacing: 0px;
+  --font-button-family: "Instrument Sans";
+  --font-button-weight: 600;
+  --font-button-size: 16px;
+  --font-button-line-height: 1.25;
+  --font-button-letter-spacing: 0px;
+  --font-button-small-family: "Instrument Sans";
+  --font-button-small-weight: 600;
+  --font-button-small-size: 14px;
+  --font-button-small-line-height: 1.29;
+  --font-button-small-letter-spacing: 0px;
+  --font-caption-family: "Instrument Sans";
+  --font-caption-weight: 400;
+  --font-caption-size: 13px;
+  --font-caption-line-height: 1.38;
+  --font-caption-letter-spacing: 0px;
+  --font-code-family: "Instrument Sans";
+  --font-code-weight: 500;
+  --font-code-size: 14px;
+  --font-code-line-height: 1.57;
+  --font-code-letter-spacing: 0px;
+  --font-display-family: "Instrument Sans";
+  --font-display-weight: 700;
+  --font-display-size: 128px;
+  --font-display-line-height: 0.94;
+  --font-display-letter-spacing: -5.76px;
+  --font-figure-family: "Instrument Sans";
+  --font-figure-weight: 700;
+  --font-figure-size: 56px;
+  --font-figure-line-height: 1;
+  --font-figure-letter-spacing: -1.96px;
+  --font-heading-1-family: "Instrument Sans";
+  --font-heading-1-weight: 700;
+  --font-heading-1-size: 40px;
+  --font-heading-1-line-height: 1.1;
+  --font-heading-1-letter-spacing: -1.2px;
+  --font-heading-2-family: "Instrument Sans";
+  --font-heading-2-weight: 600;
+  --font-heading-2-size: 28px;
+  --font-heading-2-line-height: 1.14;
+  --font-heading-2-letter-spacing: -0.56px;
+  --font-heading-3-family: "Instrument Sans";
+  --font-heading-3-weight: 600;
+  --font-heading-3-size: 21px;
+  --font-heading-3-line-height: 1.24;
+  --font-heading-3-letter-spacing: -0.21px;
+  --font-label-family: "Instrument Sans";
+  --font-label-weight: 600;
+  --font-label-size: 14px;
+  --font-label-line-height: 1.29;
+  --font-label-letter-spacing: 0px;
+  --font-lead-family: "Instrument Sans";
+  --font-lead-weight: 400;
+  --font-lead-size: 21px;
+  --font-lead-line-height: 1.43;
+  --font-lead-letter-spacing: 0px;
+  --font-link-family: "Instrument Sans";
+  --font-link-weight: 600;
+  --font-link-line-height: 1.2;
+  --font-link-letter-spacing: 0px;
+  --font-overline-family: "Instrument Sans";
+  --font-overline-weight: 600;
+  --font-overline-size: 13px;
+  --font-overline-line-height: 1.23;
+  --font-overline-letter-spacing: 1.04px;
+  --font-quiet-family: "Instrument Sans";
+  --font-quiet-weight: 400;
+  --font-quiet-line-height: 1.2;
+  --font-quiet-letter-spacing: 0px;
+  --font-small-family: "Instrument Sans";
+  --font-small-weight: 400;
+  --font-small-size: 15px;
+  --font-small-line-height: 1.47;
+  --font-small-letter-spacing: 0px;
+  --font-strong-family: "Instrument Sans";
+  --font-strong-weight: 600;
+  --font-strong-line-height: 1.2;
+  --font-strong-letter-spacing: 0px;
+  --font-title-1-family: "Instrument Sans";
+  --font-title-1-weight: 700;
+  --font-title-1-size: 92px;
+  --font-title-1-line-height: 0.98;
+  --font-title-1-letter-spacing: -4.14px;
+  --font-title-2-family: "Instrument Sans";
+  --font-title-2-weight: 700;
+  --font-title-2-size: 56px;
+  --font-title-2-line-height: 1.04;
+  --font-title-2-letter-spacing: -1.96px;
+  --font-was-family: "Instrument Sans";
+  --font-was-weight: 400;
+  --font-was-line-height: 1.2;
+  --font-was-letter-spacing: 0px;
+}
+
+[data-theme="dark"] {
+  --color-accent-inverse: var(--color-brand-ink);
+  --color-accent-soft: var(--color-brand-lime-pulp);
+  --color-code-surface: var(--color-neutral-900);
+  --color-error-text: var(--color-state-error);
+  --color-focus: var(--color-brand-lime);
+  --color-line: var(--color-neutral-800);
+  --color-line-strong: var(--color-brand-paper);
+  --color-surface: var(--color-brand-ink);
+  --color-surface-inverse: var(--color-brand-paper);
+  --color-surface-inverse-hover: var(--color-neutral-200);
+  --color-surface-soft: var(--color-neutral-950);
+  --color-text: var(--color-brand-paper);
+  --color-text-inverse: var(--color-brand-ink);
+  --color-text-inverse-muted: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-400);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-accent-inverse: var(--color-brand-ink);
+    --color-accent-soft: var(--color-brand-lime-pulp);
+    --color-code-surface: var(--color-neutral-900);
+    --color-error-text: var(--color-state-error);
+    --color-focus: var(--color-brand-lime);
+    --color-line: var(--color-neutral-800);
+    --color-line-strong: var(--color-brand-paper);
+    --color-surface: var(--color-brand-ink);
+    --color-surface-inverse: var(--color-brand-paper);
+    --color-surface-inverse-hover: var(--color-neutral-200);
+    --color-surface-soft: var(--color-neutral-950);
+    --color-text: var(--color-brand-paper);
+    --color-text-inverse: var(--color-brand-ink);
+    --color-text-inverse-muted: var(--color-neutral-600);
+    --color-text-muted: var(--color-neutral-400);
+  }
+}
+
+.text-badge {
+  font-family: var(--font-badge-family);
+  font-weight: var(--font-badge-weight);
+  font-size: var(--font-badge-size);
+  line-height: var(--font-badge-line-height);
+  letter-spacing: var(--font-badge-letter-spacing);
+  text-transform: uppercase;
+  text-align: start;
+  hyphens: manual;
+}
+
+.text-body {
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
+  margin-block-end: 12px;
+  text-align: start;
+  hyphens: auto;
+}
+
+.text-button {
+  font-family: var(--font-button-family);
+  font-weight: var(--font-button-weight);
+  font-size: var(--font-button-size);
+  line-height: var(--font-button-line-height);
+  letter-spacing: var(--font-button-letter-spacing);
+  text-align: start;
+  hyphens: manual;
+}
+
+.text-button-small {
+  font-family: var(--font-button-small-family);
+  font-weight: var(--font-button-small-weight);
+  font-size: var(--font-button-small-size);
+  line-height: var(--font-button-small-line-height);
+  letter-spacing: var(--font-button-small-letter-spacing);
+  text-align: start;
+  hyphens: manual;
+}
+
+.text-caption {
+  font-family: var(--font-caption-family);
+  font-weight: var(--font-caption-weight);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line-height);
+  letter-spacing: var(--font-caption-letter-spacing);
+  text-align: start;
+  hyphens: manual;
+}
+
+.text-code {
+  font-family: var(--font-code-family);
+  font-weight: var(--font-code-weight);
+  font-size: var(--font-code-size);
+  line-height: var(--font-code-line-height);
+  letter-spacing: var(--font-code-letter-spacing);
+  text-align: start;
+  hyphens: manual;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.text-display {
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: var(--font-display-size);
+  line-height: var(--font-display-line-height);
+  letter-spacing: var(--font-display-letter-spacing);
+  margin-block-end: 51px;
+  text-align: start;
+  hyphens: manual;
+  break-after: avoid;
+}
+
+.text-figure {
+  font-family: var(--font-figure-family);
+  font-weight: var(--font-figure-weight);
+  font-size: var(--font-figure-size);
+  line-height: var(--font-figure-line-height);
+  letter-spacing: var(--font-figure-letter-spacing);
+  text-align: start;
+  hyphens: manual;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.text-heading-1 {
+  font-family: var(--font-heading-1-family);
+  font-weight: var(--font-heading-1-weight);
+  font-size: var(--font-heading-1-size);
+  line-height: var(--font-heading-1-line-height);
+  letter-spacing: var(--font-heading-1-letter-spacing);
+  margin-block-end: 16px;
+  text-align: start;
+  hyphens: manual;
+  break-after: avoid;
+}
+
+.text-heading-2 {
+  font-family: var(--font-heading-2-family);
+  font-weight: var(--font-heading-2-weight);
+  font-size: var(--font-heading-2-size);
+  line-height: var(--font-heading-2-line-height);
+  letter-spacing: var(--font-heading-2-letter-spacing);
+  margin-block-end: 11px;
+  text-align: start;
+  hyphens: manual;
+  break-after: avoid;
+}
+
+.text-heading-3 {
+  font-family: var(--font-heading-3-family);
+  font-weight: var(--font-heading-3-weight);
+  font-size: var(--font-heading-3-size);
+  line-height: var(--font-heading-3-line-height);
+  letter-spacing: var(--font-heading-3-letter-spacing);
+  margin-block-end: 8px;
+  text-align: start;
+  hyphens: manual;
+  break-after: avoid;
+}
+
+.text-label {
+  font-family: var(--font-label-family);
+  font-weight: var(--font-label-weight);
+  font-size: var(--font-label-size);
+  line-height: var(--font-label-line-height);
+  letter-spacing: var(--font-label-letter-spacing);
+  text-align: start;
+  hyphens: manual;
+}
+
+.text-lead {
+  font-family: var(--font-lead-family);
+  font-weight: var(--font-lead-weight);
+  font-size: var(--font-lead-size);
+  line-height: var(--font-lead-line-height);
+  letter-spacing: var(--font-lead-letter-spacing);
+  margin-block-end: 12px;
+  text-align: start;
+  hyphens: auto;
+}
+
+.text-link {
+  font-family: var(--font-link-family);
+  font-weight: var(--font-link-weight);
+  line-height: var(--font-link-line-height);
+  letter-spacing: var(--font-link-letter-spacing);
+  text-decoration-line: underline;
+}
+
+.text-overline {
+  font-family: var(--font-overline-family);
+  font-weight: var(--font-overline-weight);
+  font-size: var(--font-overline-size);
+  line-height: var(--font-overline-line-height);
+  letter-spacing: var(--font-overline-letter-spacing);
+  text-transform: uppercase;
+  text-align: start;
+  hyphens: manual;
+}
+
+.text-quiet {
+  font-family: var(--font-quiet-family);
+  font-weight: var(--font-quiet-weight);
+  line-height: var(--font-quiet-line-height);
+  letter-spacing: var(--font-quiet-letter-spacing);
+}
+
+.text-small {
+  font-family: var(--font-small-family);
+  font-weight: var(--font-small-weight);
+  font-size: var(--font-small-size);
+  line-height: var(--font-small-line-height);
+  letter-spacing: var(--font-small-letter-spacing);
+  text-align: start;
+  hyphens: auto;
+}
+
+.text-strong {
+  font-family: var(--font-strong-family);
+  font-weight: var(--font-strong-weight);
+  line-height: var(--font-strong-line-height);
+  letter-spacing: var(--font-strong-letter-spacing);
+}
+
+.text-title-1 {
+  font-family: var(--font-title-1-family);
+  font-weight: var(--font-title-1-weight);
+  font-size: var(--font-title-1-size);
+  line-height: var(--font-title-1-line-height);
+  letter-spacing: var(--font-title-1-letter-spacing);
+  margin-block-end: 37px;
+  text-align: start;
+  hyphens: manual;
+  break-after: avoid;
+}
+
+.text-title-2 {
+  font-family: var(--font-title-2-family);
+  font-weight: var(--font-title-2-weight);
+  font-size: var(--font-title-2-size);
+  line-height: var(--font-title-2-line-height);
+  letter-spacing: var(--font-title-2-letter-spacing);
+  margin-block-end: 22px;
+  text-align: start;
+  hyphens: manual;
+  break-after: avoid;
+}
+
+.text-was {
+  font-family: var(--font-was-family);
+  font-weight: var(--font-was-weight);
+  line-height: var(--font-was-line-height);
+  letter-spacing: var(--font-was-letter-spacing);
+  text-decoration-line: line-through;
+}
