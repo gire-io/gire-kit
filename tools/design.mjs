@@ -131,10 +131,10 @@ function coverSlice() {
   let s = `<path class="pith" d="M${cx} ${cy}L${pt(R + 16, a0)}A${R + 16} ${R + 16} 0 0 1 ${pt(R + 16, a1)}Z"/>`;
   for (let i = 0; i < n; i++) {
     const da = (a1 - a0) / n, b0 = a0 + i * da + gap / 2 / R, b1 = a0 + (i + 1) * da - gap / 2 / R, ri = 40;
-    s += `<path class="pulp" d="M${pt(ri, b0 + 0.16)}L${pt(R, b0)}A${R} ${R} 0 0 1 ${pt(R, b1)}L${pt(ri, b1 - 0.16)}Z"/>`;
+    s += `<path class="pulp" d="M${pt(ri, b0 + 0.1)}L${pt(R, b0)}A${R} ${R} 0 0 1 ${pt(R, b1)}L${pt(ri, b1 - 0.1)}Z"/>`;
   }
   const seed = (r, a) => { const [x, y] = pt(r, a).split(' ').map(Number); const rot = (a * 180) / Math.PI + 90; return `<ellipse class="seed" cx="${x}" cy="${y}" rx="7" ry="13" transform="rotate(${rot.toFixed(1)} ${x} ${y})"/>`; };
-  return s + seed(120, a0 + 0.95) + seed(150, a0 + 0.32);
+  return s + seed(150, a0 + 3.5 * (a1 - a0) / n) + seed(135, a0 + 1.5 * (a1 - a0) / n);
 }
 
 export async function buildDesign({ out, root, bundle }) {
