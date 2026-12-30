@@ -6,7 +6,6 @@
 //   DS_OUT          optional: where to write the Claude Design system (see tools/design.mjs)
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makeKit, kitJson, gireSrc, devFiles, AT } from './kit.mjs';
@@ -75,7 +74,7 @@ for (let i = 0; i < BOARDS.length; i++) {
   const fig = toFigma(tree, b, i + 1);
   const text = JSON.stringify(fig);
   write(path.join(BDIR, fname + '.json'), text);
-  index.boards.push({ id, name: b.name, page: 'Brand', w: b.w, h: b.h, hash: crypto.createHash('sha1').update(text).digest('hex').slice(0, 18), at: AT, app: 'figma' });
+  index.boards.push({ id, name: b.name, page: 'Brand', w: b.w, h: b.h, hash: G.core.kitBoardHashes(fig).hash, at: AT, app: 'figma' });
   setup.boards[id] = { m: b.m, c: b.c, r: null, at: Date.parse(AT), by: 'figma' };
 }
 write(path.join(BDIR, 'index.json'), JSON.stringify(index, null, 1) + '\n');
