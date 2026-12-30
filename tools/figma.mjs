@@ -13,7 +13,7 @@ export function walkInPage(rootSel) {
     const go = (n, ch) => {
       for (const c of n.childNodes) {
         if (c.nodeType === 3) { const t = c.textContent.replace(/\s*\n\s*/g, ' '); if (ch) runs.push([s.length, s.length + t.length, ch]); s += t; }
-        else if (c.nodeName === 'BR') s += '\n';
+        else if (c.nodeName === 'BR') s += '\u2028';   // a line break, not a new paragraph: the style's space after stays out
         else go(c, c.dataset && c.dataset.char ? c.dataset.char : ch);
       }
     };
