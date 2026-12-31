@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { checkedLogos } from './logos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // --same: did the build keep every change made in an app? Only values worked out from others may differ from the committed kit
@@ -44,14 +45,7 @@ const inside = (f) => {
 const put = (f, data) => { inside(f); changed++; console.log((check ? 'behind: ' : 'updated: ') + path.relative(dir, f)); if (!check) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); } };
 
 // 1. logos: every copy has the kit's own bytes
-const LOGOS = ['logo', 'symbol', 'wordmark'].flatMap((k) => ['black', 'white'].map((c) => `gire-${k}-${c}.svg`));
-// a logo goes on a live site: plain files, only drawing elements, no script, link or style
-const TAGS = new Set(['svg', 'title', 'g', 'path']), ATTRS = new Set(['xmlns', 'viewBox', 'width', 'height', 'd', 'fill', 'fill-rule', 'transform']);
-for (const f of LOGOS) {
-  const at = path.join(ROOT, 'logos', f), st = fs.lstatSync(at), s = st.isFile() ? fs.readFileSync(at, 'utf8') : '';
-  let left = s.trim().replace(/<\/?([A-Za-z]+)((?:\s+[A-Za-z-]+="[^"<>&]*")*)\s*\/?>/g, (m, tag, attrs) => (TAGS.has(tag) && [...attrs.matchAll(/([A-Za-z-]+)="/g)].every((a) => ATTRS.has(a[1])) ? '' : '<' + m));
-  if (!st.isFile() || !s.startsWith('<svg ') || /[<>&]/.test(left)) { console.error('not a plain logo file: ' + f); process.exit(2); }
-}
+const LOGOS = checkedLogos(ROOT);
 const both = LOGOS.filter((f) => /logo|wordmark/.test(f)), full = LOGOS.filter((f) => /gire-logo/.test(f));
 const places = source
   ? [['licence/public/logo', LOGOS], ['community', full], ['src/indesign/panel/logo', both], ['src/illustrator/logo', both], ['src/photoshop/panel/logo', both]]

@@ -15,11 +15,14 @@ import { ICONS, iconSvg } from './geometry.mjs';
 import { BOARDS } from './boards.mjs';
 import { walkInPage, toFigma } from './figma.mjs';
 import { brandBook } from './brandbook.mjs';
+import { checkedLogos } from './logos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (...a) => path.join(ROOT, ...a);
 const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const FILE = 'gire-brand';
+
+checkedLogos(ROOT);
 
 // 1. the kit and what Gire writes from it
 const G = gireSrc();

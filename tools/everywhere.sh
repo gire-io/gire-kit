@@ -33,11 +33,14 @@ ln -s $SRC/node_modules $WT/node_modules; ln -s $SRC/licence/node_modules $WT/li
 
 # only values, boards and logos come from GitHub: the programs must be the ones in this folder, which we have read
 diff -rq ${0:A:h} $C/kit/tools || fail "the kit's programs changed on GitHub: read them and update ~/_DATA/APPS/gire-kit first"
+[ -z "$(git -C $C/kit ls-files | grep -E '(^|/)(node_modules|package\.json)(/|$)')" ] || fail "the kit on GitHub holds programs that are not ours"
 
 # 1. the kit's own files. A component or board edited in an app is not in the build's source: stop, never undo it
 export GIRE_SRC=$WT DS_OUT=$C/claude-design/project
 export PLAYWRIGHT_CORE=${PLAYWRIGHT_CORE:-$(ls -d ~/.npm/_npx/*/node_modules/playwright-core 2>/dev/null | head -1)}
 export CHROMIUM=${CHROMIUM:-$(ls -d ~/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-mac-arm64/chrome-headless-shell 2>/dev/null | tail -1)}
+for f in $PLAYWRIGHT_CORE $CHROMIUM; do case $f in $C/*) fail "wrong drawing program";; /*) ;; *) fail "wrong drawing program";; esac; done
+[ -d "$PLAYWRIGHT_CORE" ] && [ -x "$CHROMIUM" ] || fail "the drawing program (Playwright) is missing on this Mac"
 cd $C/kit
 node tools/build.mjs || fail "the kit did not build"
 node tools/everywhere.mjs --same || fail "the kit was edited in an app beyond colours and text styles: the build would undo it"

@@ -10,6 +10,7 @@ import { brandPages } from './brandbook.mjs';
 import { EVERYDAY, START_STYLES } from './brandbook.mjs';
 import { ICONS } from './geometry.mjs';
 import { BOARDS } from './boards.mjs';
+import { checkedLogos } from './logos.mjs';
 
 const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const copy = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); };
@@ -180,7 +181,7 @@ export async function buildDesign({ out, root, bundle }) {
   }
 
   // assets: logos, icons, social
-  const logos = fs.readdirSync(path.join(root, 'logos')).filter((f) => f.endsWith('.svg')).sort();
+  const logos = [...checkedLogos(root)].sort();
   for (const f of logos) copy(path.join(root, 'logos', f), P('assets', 'Logos', f));
   write(P('assets', 'Logos', 'README.md'), '# Logos\n\nThe Gire logo (symbol and wordmark), the symbol alone and the wordmark alone, each in black (`-black`) for Paper and Lime grounds and in white (`-white`) for Ink grounds. Clear space: a quarter of the logo height on every side. Minimum height: 16 px (logo, symbol), 12 px (wordmark). Never lime on Paper.\n');
   const icons = Object.keys(ICONS).map((n) => n + '.svg');
