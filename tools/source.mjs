@@ -1,6 +1,8 @@
-// The one source of the Gire brand kit. Both outputs (the Gire kit and the Claude Design system) are generated from here.
+// The source of the Gire brand kit: how it is built. The values of colours and text styles live in tokens.json itself, so
+// a change made in Figma or InDesign counts: the numbers below are only the first values (see "the kit's own values"). Both outputs (the Gire kit and the Claude Design system) are generated from here.
 // Values come from gire.io and from the Gire film; lime is the only brand colour.
 import { iconDraw, slicePieces, logoPaths, circle, roundRect } from './geometry.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -82,6 +84,26 @@ export const CHAR = [
   ['Link', { weight: 600, underline: true }, 'Links inside running text.'],
   ['Was', { strike: true, fill: 'Text muted' }, 'The old price.'],
 ];
+
+// ---------- the kit's own values ----------
+// a colour or a text style changed in an app is in tokens.json: it wins over the first values above
+try {
+  const now = JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens.json'), 'utf8'));
+  for (const b of BASE) {
+    const c = now.color[b[0]];
+    if (c && c.$value && c.$value.hex) b[1] = c.$value.hex.toLowerCase().slice(0, 7);
+    const k = c && c.$extensions && c.$extensions['app.inkit'] && c.$extensions['app.inkit'].cmyk;
+    if (k) b[2] = k;
+  }
+  for (const t of TYPE) {
+    const e = now.typography[t[0]], v = e && e.$value, x = e && e.$extensions && e.$extensions['app.inkit'];
+    if (!v) continue;
+    const ls = Math.round(t[4] * t[1] * 100) / 100, resized = t[1] !== v.fontSize.value;
+    t[1] = v.fontSize.value; t[3] = v.fontWeight;
+    if (x && x.lineHeightPx) t[2] = x.lineHeightPx;
+    if (v.letterSpacing && (resized || v.letterSpacing.value !== ls)) t[4] = v.letterSpacing.value / t[1];
+  }
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
 
 // ---------- spacing and corners ----------
 // the steps the components use (Gire's kit format has no place for them: they live in the components' own frames)

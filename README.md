@@ -31,6 +31,19 @@ Change a colour in any app and the others follow at their next check. The kit is
 | `icons/` | 7 icons, 24 px grid, 2 px stroke | Only the icons the components use |
 | `fonts/` | Instrument Sans, variable, upright and italic | See [FONTS.md](FONTS.md) |
 
+## Kept in step everywhere
+
+A change to this repository, made in an app or by hand, reaches every place that shows the brand. `tools/everywhere.sh` runs every 10 minutes on our Mac and does nothing until the kit changes:
+
+| Place | What it gets |
+| --- | --- |
+| This repository | CSS, Tailwind, React, boards and brand book rebuilt from the values |
+| gire.io and the panels | The logo files and the brand colours; the site goes online at once, the panels with the next release |
+| [gire-io/Gire](https://github.com/gire-io/Gire) | The logo files and the brand colours of its pictures |
+| Claude Design | A new version is written and a notice asks for a Claude session to send it |
+
+It stops with a notice, and changes nothing, when a check fails or when a component or a board was edited in an app: those are drawn in `tools/`, and a rebuild would undo the edit. The film and the guide's screenshots are redrawn by hand.
+
 ## Rebuilding
 
-Everything above except `logos/` and `fonts/` is generated from `tools/source.mjs` (values) and `tools/boards.mjs` (boards). `tools/build.mjs` writes the kit, lays out and renders the boards in a headless Chromium, and can also write the same system in the Claude Design format; `tools/check.mjs` validates the result. Both need a checkout of the Gire source (for its CSS, Tailwind and React writers and the kit schemas) and `playwright-core`; the paths are given as environment variables, listed at the top of each script.
+Everything above except `logos/` and `fonts/` is generated from the colours and text styles in `tokens.json`, `tools/source.mjs` (roles, components, first values) and `tools/boards.mjs` (boards). `tools/build.mjs` writes the kit, lays out and renders the boards in a headless Chromium, and can also write the same system in the Claude Design format; `tools/check.mjs` validates the result. Both need a checkout of the Gire source (for its CSS, Tailwind and React writers and the kit schemas) and `playwright-core`; the paths are given as environment variables, listed at the top of each script.

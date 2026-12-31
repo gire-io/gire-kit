@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { BASE, SEMANTIC, TYPE, FAMILY, COMPONENTS, GROUPS, SPACE, SPACE_USE, RADIUS, SLICE_R } from './source.mjs';
+import { BASE, SEMANTIC, TYPE, FAMILY, COMPONENTS, SPACE, SPACE_USE, RADIUS, SLICE_R } from './source.mjs';
 import { comp, slug, fontFace } from './render.mjs';
-import { brandBook } from './brandbook.mjs';
+import { brandPages } from './brandbook.mjs';
+import { EVERYDAY, START_STYLES } from './brandbook.mjs';
 import { ICONS } from './geometry.mjs';
 import { BOARDS } from './boards.mjs';
 
@@ -15,16 +16,27 @@ const copy = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.
 const cn = (n) => 'color-' + slug(n);
 const ident = (s) => s.split(/[^A-Za-z0-9]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 
+// what a newcomer sees first: the rest follows, nothing is left out
+const ORDER = {
+  Basics: ['Button', 'Text link', 'Badge', 'Input', 'Card', 'Tabs', 'Nav bar', 'Footer'],
+  Forms: ['Select', 'Checkbox', 'Switch'],
+  Messages: ['Banner', 'Toast', 'Tooltip', 'Status dot'],
+  Content: ['Tag', 'Check item', 'Step', 'Table row', 'Tab'],
+  'Gire only': ['Logo lock-up', 'Citrus slice', 'Kit row', 'Colour chip', 'App tile', 'Code block'],
+};
+const GROUP = Object.fromEntries(Object.entries(ORDER).flatMap(([g, sets]) => sets.map((s) => [s, g])));
+
 // ---------- tokens.json in the list shape ----------
 function tokens() {
   const color = [];
-  for (const [n, hex, , note] of BASE) color.push({ name: cn(n), value: hex, usage: note });
+  // the four everyday colours first
+  const every = (n) => (EVERYDAY.includes(n) ? EVERYDAY.indexOf(n) : EVERYDAY.length);
+  for (const [n, hex, , note] of [...BASE].sort((a, b) => every(a[0]) - every(b[0]))) color.push({ name: cn(n), value: hex, usage: note });
   for (const [n, light, dark, note] of SEMANTIC) color.push({ name: cn(n), value: dark ? { light: `{${cn(light)}}`, dark: `{${cn(dark)}}` } : `{${cn(light)}}`, usage: note });
   const groups = [
-    ['Display', ['Display', 'Title 1', 'Title 2', 'Figure']],
-    ['Headings', ['Heading 1', 'Heading 2', 'Heading 3']],
-    ['Text', ['Lead', 'Body', 'Small', 'Caption', 'Code']],
-    ['Interface', ['Label', 'Overline', 'Badge', 'Button', 'Button small']],
+    ['Start here', START_STYLES],
+    ['More sizes', ['Display', 'Title 2', 'Heading 2', 'Heading 3', 'Lead', 'Caption', 'Figure']],
+    ['Special uses', ['Button', 'Button small', 'Overline', 'Badge', 'Code']],
   ];
   const SAMPLE = { Display: 'Design once.', 'Title 1': 'Your design, in sync.', 'Title 2': 'One kit for all your apps.', Figure: '€69', 'Heading 1': 'Start in the app you already use.', 'Heading 2': 'Pro', 'Heading 3': 'Text styles → Paragraph styles', Lead: 'One design system, in your own GitHub.', Body: 'Start in Figma, InDesign or Illustrator: the rest follows, Photoshop, Penpot and CSS included.', Small: 'Flex layout and linked pictures', Caption: '#8ccf2c · 50 0 100 0', Code: 'tokens.json · 3 colours updated', Label: 'Brand/Lime', Overline: 'Getting started', Badge: '7 days free', Button: 'Download free', 'Button small': 'See how it works' };
   const by = Object.fromEntries(TYPE.map((t) => [t[0], t]));
@@ -77,8 +89,12 @@ const GUIDE = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function previewHtml(set, names) {
   const wide = /^(Nav bar|Footer)$/.test(set);
-  const items = names.map((n) => `<figure style="margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start">${/Inverse/.test(n) ? `<div style="background:var(--color-surface-inverse);padding:12px 16px;border-radius:var(--radius-12)">${comp(n)}</div>` : comp(n)}<figcaption class="text-caption" style="color:var(--color-text-muted)">${esc((n.split('/')[1] || set).replace(/, /g, ' · ').replace(/[A-Za-z]+=/g, ''))}</figcaption></figure>`).join('');
-  const marker = `<!-- @dsCard group="${GROUPS[set]}" height=HEIGHT subtitle="${names.length > 1 ? names.length + ' variants' : 'One part'}"${wide ? ' width=1344' : ''} -->`;
+  const figure = (n) => `<figure style="margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start">${/Inverse/.test(n) ? `<div style="background:var(--color-surface-inverse);padding:12px 16px;border-radius:var(--radius-12)">${comp(n)}</div>` : comp(n)}<figcaption class="text-caption" style="color:var(--color-text-muted)">${esc((n.split('/')[1] || set).replace(/^(Kind=[^,]+), Size=Large, State=Default, Icon=None$/, '$1').replace(/, Icon=None$/, '').replace(/, /g, ' · ').replace(/[A-Za-z]+=/g, ''))}</figcaption></figure>`;
+  // a long set shows its kinds; sizes and states open on request
+  const plain = names.length > 9 ? names.filter((n) => /Size=Large, State=Default, Icon=None/.test(n)) : names;
+  const rest = names.filter((n) => !plain.includes(n));
+  const items = plain.map(figure).join('') + (rest.length ? `<details style="flex-basis:100%"><summary class="text-label" style="cursor:pointer">Sizes, states and icons (${rest.length})</summary><div style="display:flex;flex-wrap:wrap;gap:28px 32px;align-items:flex-start;padding-top:24px">${rest.map(figure).join('')}</div></details>` : '');
+  const marker = `<!-- @dsCard group="${GROUP[set]}" height=HEIGHT subtitle="${names.length > 1 ? names.length + ' variants' : 'One part'}"${wide ? ' width=1344' : ''} -->`;
   return `${marker}
 <div class="ds-preview" style="padding:32px;background:var(--color-surface);color:var(--color-text);font-family:'${FAMILY}',sans-serif;display:flex;flex-wrap:wrap;gap:28px 32px;align-items:flex-start${wide ? ';width:1344px;box-sizing:border-box' : ''}">${items}</div>
 <script>/* Static preview: the markup and the classes in components/bundle.css are the component. */</script>
@@ -96,6 +112,9 @@ function guide(set, names) {
 }
 
 // ---------- the cover ----------
+// the real logo, in the text colour, so it follows light and dark
+const coverLogo = fs.readFileSync(new URL('../logos/gire-logo-black.svg', import.meta.url), 'utf8')
+  .replace(/<title>.*?<\/title>/, '').replace(/fill="#000"/g, 'style="fill:var(--color-text)"').replace(/ width="\d+" height="\d+"/, ' width="360" style="display:block" role="img" aria-label="Gire"').trim();
 function cover() {
   return `<!-- @dsCard height=288 -->
 <div class="gc-cover" style="position:relative;width:960px;height:288px;background:var(--color-surface);overflow:hidden;font-family:'${FAMILY}',sans-serif">
@@ -117,7 +136,7 @@ Scales: space-16 gaps, space-24 slab inset; radius-18 on the satellites (cards),
 ${coverSlice()}
 </svg>
 <div style="position:absolute;left:48px;bottom:40px;width:440px">
-<div class="text-display" style="font-size:120px;line-height:.92;letter-spacing:-5px;margin:0;color:var(--color-text)">Gire</div>
+${coverLogo}
 <div class="text-small" style="font-size:14px;margin:16px 0 0;color:var(--color-text-muted)">Your design, in sync.</div>
 </div>
 </div>
@@ -140,7 +159,10 @@ function coverSlice() {
 export async function buildDesign({ out, root, bundle }) {
   const P = (...a) => path.join(out, ...a);
   fs.rmSync(out, { recursive: true, force: true });
-  write(P('README.md'), brandBook({ ds: true }));
+  for (const [f, text] of Object.entries(brandPages())) write(P(f), text);
+  // the header gives the order of the components; the markup itself is static
+  const order = Object.values(ORDER).flat();
+  write(P('components', 'bundle.js'), `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Gire', components: order.map((s) => ({ name: ident(s) })) })} */\nwindow.Gire = {};\n`);
   write(P('tokens.json'), JSON.stringify(tokens(), null, 2) + '\n');
   write(P('components', 'bundle.css'), bundle);
   for (const f of ['InstrumentSans-Variable.ttf', 'InstrumentSans-Italic-Variable.ttf']) copy(path.join(root, 'fonts', f), P('fonts', f));
@@ -149,6 +171,7 @@ export async function buildDesign({ out, root, bundle }) {
   const sets = {};
   for (const n of Object.keys(COMPONENTS)) (sets[n.split('/')[0]] ||= []).push(n);
   const previews = {};
+  for (const s of Object.keys(sets)) if (!GROUP[s]) throw new Error('no place in the order for ' + s);
   for (const [set, names] of Object.entries(sets)) {
     const id = ident(set);
     if (!GUIDE[id]) throw new Error('no guide for ' + set);
@@ -159,7 +182,7 @@ export async function buildDesign({ out, root, bundle }) {
   // assets: logos, icons, social
   const logos = fs.readdirSync(path.join(root, 'logos')).filter((f) => f.endsWith('.svg')).sort();
   for (const f of logos) copy(path.join(root, 'logos', f), P('assets', 'Logos', f));
-  write(P('assets', 'Logos', 'README.md'), '# Logos\n\nThe Gire logo (symbol and wordmark), the symbol alone and the wordmark alone, each in Ink (`-black`, #14110d) for Paper and Lime grounds and in Paper (`-white`, #ffffff) for Ink grounds. Clear space: a quarter of the logo height on every side. Minimum height: 16 px (logo, symbol), 12 px (wordmark). Never lime on Paper.\n');
+  write(P('assets', 'Logos', 'README.md'), '# Logos\n\nThe Gire logo (symbol and wordmark), the symbol alone and the wordmark alone, each in black (`-black`) for Paper and Lime grounds and in white (`-white`) for Ink grounds. Clear space: a quarter of the logo height on every side. Minimum height: 16 px (logo, symbol), 12 px (wordmark). Never lime on Paper.\n');
   const icons = Object.keys(ICONS).map((n) => n + '.svg');
   for (const f of icons) copy(path.join(root, 'icons', f), P('assets', 'Icons', f));
   write(P('assets', 'Icons', 'README.md'), '# Icons\n\nSeven icons on a 24 px grid, 2 px stroke, round ends, mitred corners, drawn in Ink (#14110d). In a page, recolour the stroke to the text colour beside them (Paper on Ink grounds). Only the icons the components use: ' + Object.entries(ICONS).map(([n, v]) => `${n} (${v.use})`).join(', ') + '.\n');

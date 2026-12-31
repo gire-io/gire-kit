@@ -105,3 +105,44 @@ export function brandBook({ ds }) {
     'Finished layouts made only of these parts: website hero, feature and pricing sections, Instagram post and story, business card front and back, an A4 poster, title and content slides, a YouTube thumbnail.' + (ds ? ' They are in the Social asset group.' : ' They are in `boards/`.'), '');
   return L.join('\n');
 }
+
+// ---------- the Claude Design system: a short first page, the long rules on pages of their own ----------
+export const EVERYDAY = ['Brand/Lime', 'Brand/Ink', 'Brand/Paper', 'Neutral/600'];
+export const START_STYLES = ['Title 1', 'Heading 1', 'Body', 'Small', 'Label'];
+const PAGES = [
+  ['guides/1-colour.md', 'Colour rules', ['Colour']],
+  ['guides/2-type.md', 'Type rules', ['Type']],
+  ['guides/3-logo-and-slice.md', 'Logo and slice', ['Logo', 'The citrus slice']],
+  ['guides/4-layout-and-icons.md', 'Layout and icons', ['Layout', 'Iconography', 'Examples']],
+  ['guides/5-voice.md', 'Voice', ['Voice', "Do and don't"]],
+];
+export function brandPages() {
+  const parts = {};
+  for (const x of brandBook({ ds: true }).split(/^## /m).slice(1)) { const i = x.indexOf('\n'); parts[x.slice(0, i)] = x.slice(i + 1).trim(); }
+  const base = Object.fromEntries(BASE.map((b) => [b[0], b])), type = Object.fromEntries(TYPE.map((t) => [t[0], t]));
+  const use = { 'Brand/Lime': 'One big solid field. Text on it is always Ink.', 'Brand/Ink': 'Text, main buttons, dark grounds.', 'Brand/Paper': 'The page.', 'Neutral/600': 'Secondary text.' };
+  const job = { 'Title 1': 'Big title', 'Heading 1': 'Heading', Body: 'Body', Small: 'Small text', Label: 'Label' };
+  const out = {
+    'README.md': ['# Gire', '',
+      'Black and white, big confident type, one solid lime field, the cut lime slice. Flat colour only.', '',
+      '## Logo', '', 'Symbol and wordmark together; the symbol alone in small square spaces. Ink on Paper or lime, Paper on Ink. Never lime on Paper. Files are in the Logos group.', '',
+      '## Four everyday colours', '', '| Colour | Hex | Use |', '| --- | --- | --- |',
+      ...EVERYDAY.map((n) => `| \`color-${slug(n)}\` | \`${base[n][1]}\` | ${use[n]} |`), '',
+      'In interfaces use the roles (`color-text`, `color-surface`, `color-accent`…): they switch in dark mode by themselves.', '',
+      '## Five text styles to start with', '', `One font: **${FAMILY}**.`, '', '| For | Style | Size / line |', '| --- | --- | --- |',
+      ...START_STYLES.map((n) => `| ${job[n]} | \`text-${slug(n)}\` | ${type[n][1]}/${type[n][2]} px |`), '',
+      '## Do and don\'t', '', '| Do | Don\'t |', '| --- | --- |',
+      '| Ink text on a solid lime field | White or grey text on lime |',
+      '| One lime field per layout, big | Lime hairlines, lime text on Paper |',
+      '| The slice big and cropped at an edge | Small slices as decoration |',
+      '| 1.5 px Ink outlines and flat fills | Shadows, gradients, coloured side bars |',
+      '| Short, plain sentences | Hype, emoji, exclamation marks |', '',
+      '## Building with it', '',
+      'Start from the Basics: Button, Text link, Badge, Input, Card, Tabs, Nav bar, Footer. Copy a preview\'s markup and change its words: colours and text styles come from `tokens.json`, the layout from `components/bundle.css`, the font from `fonts/`.', '',
+      'More detail, only when you need it: ' + PAGES.map(([f, t]) => `${t} (\`${f}\`)`).join(', ') + '.', ''].join('\n'),
+  };
+  for (const [f, title, names] of PAGES) {
+    out[f] = `# ${title}\n\n` + names.map((n) => { if (!parts[n]) throw new Error('no section ' + n); return (names.length > 1 ? `## ${n}\n\n` : '') + (names.length > 1 ? parts[n] : parts[n].replace(/^### /gm, '## ')); }).join('\n\n') + '\n';
+  }
+  return out;
+}

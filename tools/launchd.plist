@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Keeps the copies of the Gire brand in step with the kit, every 10 minutes. Install: cp to ~/Library/LaunchAgents/io.gire.kit-sync.plist, then launchctl bootstrap gui/$(id -u) it. Stop: launchctl bootout gui/$(id -u)/io.gire.kit-sync -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>io.gire.kit-sync</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>-c</string><string>exec /bin/zsh "$HOME/_DATA/APPS/gire-kit/tools/everywhere.sh"</string></array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+  <key>StartInterval</key><integer>600</integer>
+  <key>RunAtLoad</key><true/>
+</dict>
+</plist>
