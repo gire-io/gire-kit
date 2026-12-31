@@ -2,7 +2,7 @@
 # Keeps every copy of the brand in step with this kit. Started every 10 minutes by launchd on the Mac
 # (tools/launchd.plist); does nothing until the kit on GitHub changes, from an app or by hand. Then:
 #   1. rebuilds what is made from the kit (CSS, React, boards, brand book) and pushes it here
-#   2. website and panels: logos and colours in the Gire source, tests, push, site deployed (panels go out with the next release)
+#   2. website and panels: logos, colours and the home page's kit files in the Gire source, tests, push, site deployed (panels go out with the next release)
 #   3. public repository gire-io/Gire: logos and colours, push
 #   4. Claude Design: writes the new version to ~/.cache/gire-kit-sync/claude-design; only a Claude session can send it, so a notice asks for one
 # Works on its own copies, never in a working folder. Log: ~/.cache/gire-kit-sync/log.txt. Run by hand: sh tools/everywhere.sh now
@@ -57,6 +57,9 @@ SINCE=(); [ -n "$LAST" ] && SINCE=(--from $LAST)
 # 2. website and panels
 OUT=$(node tools/everywhere.mjs $WT $SINCE) || fail "the website's copy"
 echo "source: $OUT"
+# the home page is drawn with these files of the kit, copied as they are
+K=$WT/licence/public/kit
+if [ -d $K ]; then cp tokens.css react/Badge.css fonts/InstrumentSans-Variable.ttf fonts/OFL.txt $K/ || fail "the website's kit files"; fi
 if [ -n "$(git -C $WT status --porcelain -- licence/public community src scripts)" ]; then
   cd $WT
   node scripts/panel-logos.js >/dev/null || fail "the panels' logos"
