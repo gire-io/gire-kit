@@ -31,6 +31,10 @@ Change a colour in any app and the others follow at their next check. The kit is
 | `icons/` | 7 icons, 24 px grid, 2 px stroke | Only the icons the components use |
 | `fonts/` | Instrument Sans, variable, upright and italic | See [FONTS.md](FONTS.md) |
 
+## Using these files
+
+Free to try with Gire. The Gire name and logo stay ours; the font has its own open licence. Details: [LICENSE.md](LICENSE.md).
+
 ## Kept in step everywhere
 
 A change to this repository, made in an app or by hand, reaches every place that shows the brand. `tools/everywhere.sh` runs every 10 minutes on our Mac and does nothing until the kit changes:
