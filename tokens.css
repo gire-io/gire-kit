@@ -4,17 +4,21 @@
   --color-accent-inverse: var(--color-brand-lime);
   --color-accent-soft: var(--color-brand-lime-pith);
   --color-badge-yellow: #ffd84d;
+  --color-brand-accent-orange: #ff7000;
+  --color-brand-deep-blue: #6bce00;
   --color-brand-ink: #14110d;
   --color-brand-lime: #8ccf2c;
   --color-brand-lime-pith: #eff8e1;
   --color-brand-lime-pulp: #bce385;
   --color-brand-paper: #ffffff;
+  --color-brand-red: #c8261b;
   --color-code-muted: var(--color-neutral-400);
   --color-code-surface: var(--color-brand-ink);
   --color-code-text: var(--color-brand-paper);
   --color-error: var(--color-state-error);
   --color-error-text: var(--color-state-error-deep);
   --color-focus: var(--color-brand-ink);
+  --color-glass: rgb(0 0 205 / 0.3);
   --color-info: var(--color-state-info);
   --color-line: var(--color-neutral-200);
   --color-line-strong: var(--color-brand-ink);
@@ -25,7 +29,11 @@
   --color-neutral-800: #2a2a2a;
   --color-neutral-900: #222222;
   --color-neutral-950: #151515;
+  --color-neutral-ink: #8512a8;
+  --color-neutral-muted-grey: #ffca00;
+  --color-neutral-paper: #ffffff;
   --color-on-accent: var(--color-brand-ink);
+  --color-overlay-scrim: rgb(0 0 0 / 0.5);
   --color-state-error: #ff5a5f;
   --color-state-error-deep: #c4232b;
   --color-state-info: #8fb8ff;
@@ -38,6 +46,7 @@
   --color-text-inverse: var(--color-brand-paper);
   --color-text-inverse-muted: var(--color-neutral-400);
   --color-text-muted: var(--color-neutral-600);
+  --color-text-link: var(--color-brand-deep-blue);
   --color-warning: var(--color-badge-yellow);
   --font-badge-family: "Instrument Sans";
   --font-badge-weight: 700;
@@ -137,11 +146,19 @@
 [data-theme="dark"] {
   --color-accent-inverse: var(--color-brand-ink);
   --color-accent-soft: var(--color-brand-lime-pulp);
+  --color-brand-accent-orange: #ff9a50;
+  --color-brand-deep-blue: #86b1ff;
+  --color-brand-red: #ff6655;
   --color-code-surface: var(--color-neutral-900);
   --color-error-text: var(--color-state-error);
   --color-focus: var(--color-brand-lime);
+  --color-glass: #0000ff4d;
   --color-line: var(--color-neutral-800);
   --color-line-strong: var(--color-brand-paper);
+  --color-neutral-ink: #ffdf00;
+  --color-neutral-muted-grey: #9aa3b0;
+  --color-neutral-paper: #101014;
+  --color-overlay-scrim: #000000b3;
   --color-surface: var(--color-brand-ink);
   --color-surface-inverse: var(--color-brand-paper);
   --color-surface-inverse-hover: var(--color-neutral-200);
@@ -150,16 +167,25 @@
   --color-text-inverse: var(--color-brand-ink);
   --color-text-inverse-muted: var(--color-neutral-600);
   --color-text-muted: var(--color-neutral-400);
+  --color-text-link: var(--color-brand-deep-blue);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --color-accent-inverse: var(--color-brand-ink);
     --color-accent-soft: var(--color-brand-lime-pulp);
+    --color-brand-accent-orange: #ff9a50;
+    --color-brand-deep-blue: #86b1ff;
+    --color-brand-red: #ff6655;
     --color-code-surface: var(--color-neutral-900);
     --color-error-text: var(--color-state-error);
     --color-focus: var(--color-brand-lime);
+    --color-glass: #0000ff4d;
     --color-line: var(--color-neutral-800);
     --color-line-strong: var(--color-brand-paper);
+    --color-neutral-ink: #ffdf00;
+    --color-neutral-muted-grey: #9aa3b0;
+    --color-neutral-paper: #101014;
+    --color-overlay-scrim: #000000b3;
     --color-surface: var(--color-brand-ink);
     --color-surface-inverse: var(--color-brand-paper);
     --color-surface-inverse-hover: var(--color-neutral-200);
@@ -168,6 +194,7 @@
     --color-text-inverse: var(--color-brand-ink);
     --color-text-inverse-muted: var(--color-neutral-600);
     --color-text-muted: var(--color-neutral-400);
+    --color-text-link: var(--color-brand-deep-blue);
   }
 }
 
