@@ -1,0 +1,106 @@
+{
+ "file": "Gire test – brand check (can be deleted)",
+ "boards": [
+  {
+   "id": "1:6",
+   "name": "Board",
+   "page": "Page 1",
+   "w": 600,
+   "h": 400,
+   "hash": "daa56cff9727e922633f",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  },
+  {
+   "id": "1:18",
+   "name": "Dark frame",
+   "page": "Page 1",
+   "w": 100,
+   "h": 100,
+   "hash": "d29d60d07611d3296ab",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  },
+  {
+   "id": "1:20",
+   "name": "Opacity",
+   "page": "Page 1",
+   "w": 400,
+   "h": 200,
+   "hash": "27a66fa5d06e56642b82",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  },
+  {
+   "id": "1:25",
+   "name": "Dark 2",
+   "page": "Page 1",
+   "w": 100,
+   "h": 100,
+   "hash": "6621f1b33287a1c6a95",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  },
+  {
+   "id": "2:2",
+   "name": "Corrected",
+   "page": "Page 1",
+   "w": 400,
+   "h": 200,
+   "hash": "3ad9e0023f1e607b2fbe",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  },
+  {
+   "id": "7:3",
+   "name": "Board",
+   "page": "Clicks",
+   "w": 520,
+   "h": 360,
+   "hash": "f2f5ad68ba9838e555ed",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  },
+  {
+   "id": "48:145",
+   "name": "Row test",
+   "page": "Clicks",
+   "w": 160,
+   "h": 60,
+   "hash": "6c3d51622a4b31d7c4",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  },
+  {
+   "id": "48:151",
+   "name": "Chip",
+   "page": "Clicks",
+   "w": 60,
+   "h": 30,
+   "hash": "b8bb2edc442d65f54da",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  },
+  {
+   "id": "49:636",
+   "name": "Status dot",
+   "page": "Clicks",
+   "w": 59,
+   "h": 15,
+   "hash": "fbc74b69b0ad17f8219a",
+   "at": "2026-12-31T13:44:07.182Z",
+   "app": "figma",
+   "who": "maguroguro"
+  }
+ ],
+ "images": [],
+ "at": "2026-12-31T13:44:07.353Z"
+}
