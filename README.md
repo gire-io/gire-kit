@@ -8,9 +8,11 @@ The look: a black and white base, big confident type in Instrument Sans, solid l
 
 ## Open it with Gire
 
-1. Open the Gire panel in Figma, InDesign, Illustrator or Photoshop (or the Penpot plugin).
-2. In the kit box, connect GitHub and choose this repository.
+1. Make your own copy: press **Use this template** at the top of this page, or [start here](https://github.com/gire-io/gire-kit/generate). It can be private.
+2. Open the Gire panel in Figma, InDesign, Illustrator or Photoshop (or the Penpot plugin). In the kit box, connect GitHub, let Gire open your copy and choose it.
 3. The colours, text styles and components arrive in the open file; the boards are in the Boards list.
+
+This repository itself cannot be linked: Gire signs in only to repositories you choose on your own account. Syncing a kit needs a Pro, trial or beta key.
 
 Change a colour in any app and the others follow at their next check. The kit is format 3, described in Gire's public kit format (`/en/format` on gire.io).
 
