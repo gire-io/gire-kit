@@ -89,15 +89,20 @@ export const CHAR = [
 // a colour or a text style changed in an app is in tokens.json: it wins over the first values above
 try {
   const now = JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens.json'), 'utf8'));
+  // the values end up in pages and styles: only real colours and numbers pass
+  const need = (ok, what) => { if (!ok) throw new Error('tokens.json: ' + what + ' is not a valid value'); };
+  const num = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
   for (const b of BASE) {
     const c = now.color[b[0]];
+    if (c && c.$value && c.$value.hex) need(/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(c.$value.hex), b[0]);
     if (c && c.$value && c.$value.hex) b[1] = c.$value.hex.toLowerCase().slice(0, 7);
     const k = c && c.$extensions && c.$extensions['app.inkit'] && c.$extensions['app.inkit'].cmyk;
-    if (k) b[2] = k;
+    if (k) { need(Array.isArray(k) && k.length === 4 && k.every((n) => num(n, 0, 100)), b[0] + ' CMYK'); b[2] = k; }
   }
   for (const t of TYPE) {
     const e = now.typography[t[0]], v = e && e.$value, x = e && e.$extensions && e.$extensions['app.inkit'];
     if (!v) continue;
+    need(num(v.fontSize && v.fontSize.value, 1, 1000) && Object.hasOwn(W, v.fontWeight) && (!x || !x.lineHeightPx || num(x.lineHeightPx, 1, 2000)) && (!v.letterSpacing || num(v.letterSpacing.value, -200, 200)), t[0]);
     const ls = Math.round(t[4] * t[1] * 100) / 100, resized = t[1] !== v.fontSize.value;
     t[1] = v.fontSize.value; t[3] = v.fontWeight;
     if (x && x.lineHeightPx) t[2] = x.lineHeightPx;

@@ -34,10 +34,24 @@ const args = process.argv.slice(2), dir = path.resolve(args[0] || '.'), check = 
 const from = args.includes('--from') ? args[args.indexOf('--from') + 1] : null;
 const source = fs.existsSync(path.join(dir, 'licence', 'public'));
 let changed = 0;
-const put = (f, data) => { changed++; console.log((check ? 'behind: ' : 'updated: ') + path.relative(dir, f)); if (!check) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); } };
+// never through a symlink, never outside the copy
+const inside = (f) => {
+  let up = path.dirname(f);
+  while (!fs.existsSync(up)) up = path.dirname(up);
+  const real = fs.realpathSync(up), base = fs.realpathSync(dir);
+  if ((real !== base && !real.startsWith(base + path.sep)) || (fs.lstatSync(f, { throwIfNoEntry: false }) || {}).isSymbolicLink?.()) throw new Error('outside the copy: ' + f);
+};
+const put = (f, data) => { inside(f); changed++; console.log((check ? 'behind: ' : 'updated: ') + path.relative(dir, f)); if (!check) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); } };
 
 // 1. logos: every copy has the kit's own bytes
-const LOGOS = fs.readdirSync(path.join(ROOT, 'logos')).filter((f) => f.endsWith('.svg'));
+const LOGOS = ['logo', 'symbol', 'wordmark'].flatMap((k) => ['black', 'white'].map((c) => `gire-${k}-${c}.svg`));
+// a logo goes on a live site: plain files, only drawing elements, no script, link or style
+const TAGS = new Set(['svg', 'title', 'g', 'path']), ATTRS = new Set(['xmlns', 'viewBox', 'width', 'height', 'd', 'fill', 'fill-rule', 'transform']);
+for (const f of LOGOS) {
+  const at = path.join(ROOT, 'logos', f), st = fs.lstatSync(at), s = st.isFile() ? fs.readFileSync(at, 'utf8') : '';
+  let left = s.trim().replace(/<\/?([A-Za-z]+)((?:\s+[A-Za-z-]+="[^"<>&]*")*)\s*\/?>/g, (m, tag, attrs) => (TAGS.has(tag) && [...attrs.matchAll(/([A-Za-z-]+)="/g)].every((a) => ATTRS.has(a[1])) ? '' : '<' + m));
+  if (!st.isFile() || !s.startsWith('<svg ') || /[<>&]/.test(left)) { console.error('not a plain logo file: ' + f); process.exit(2); }
+}
 const both = LOGOS.filter((f) => /logo|wordmark/.test(f)), full = LOGOS.filter((f) => /gire-logo/.test(f));
 const places = source
   ? [['licence/public/logo', LOGOS], ['community', full], ['src/indesign/panel/logo', both], ['src/illustrator/logo', both], ['src/photoshop/panel/logo', both]]
@@ -59,7 +73,9 @@ if (from) {
     const re = new RegExp([...swap.keys()].join('|'), 'gi');
     const files = execFileSync('git', ['-C', dir, 'ls-files', '-z', ...(source ? ['licence/public', 'scripts'] : [])], { encoding: 'utf8' }).split('\0').filter((f) => /\.(html|css|svg|mjs|js|md|txt)$/.test(f));
     for (const f of files) {
-      const at = path.join(dir, f), a = fs.readFileSync(at, 'utf8'), b = a.replace(re, (h) => swap.get(h.toLowerCase()));
+      const at = path.join(dir, f);
+      inside(at);
+      const a = fs.readFileSync(at, 'utf8'), b = a.replace(re, (h) => swap.get(h.toLowerCase()));
       if (a !== b) put(at, b);
     }
     console.log('colours changed');

@@ -26,10 +26,13 @@ MSG="Brand kit ${NEW:0:7}: logos and colours in step
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 
 # clean copies
-[ -d $C/kit ] || git clone -q $KIT_URL $C/kit || fail "the kit could not be downloaded"
+[ -d $C/kit ] || git clone -q -c core.symlinks=false $KIT_URL $C/kit || fail "the kit could not be downloaded"
 git -C $C/kit fetch -q && git -C $C/kit checkout -q -f -B main origin/main && git -C $C/kit clean -fdq || fail "the kit could not be downloaded"
 git -C $SRC fetch -q origin main; git -C $SRC worktree prune; git -C $SRC worktree add -q --detach -f $WT origin/main || fail "no copy of the Gire source"
 ln -s $SRC/node_modules $WT/node_modules; ln -s $SRC/licence/node_modules $WT/licence/node_modules
+
+# only values, boards and logos come from GitHub: the programs must be the ones in this folder, which we have read
+diff -rq ${0:A:h} $C/kit/tools || fail "the kit's programs changed on GitHub: read them and update ~/_DATA/APPS/gire-kit first"
 
 # 1. the kit's own files. A component or board edited in an app is not in the build's source: stop, never undo it
 export GIRE_SRC=$WT DS_OUT=$C/claude-design/project
@@ -62,7 +65,7 @@ if [ -n "$(git -C $WT status --porcelain -- licence/public community src scripts
 fi
 
 # 3. the public repository
-[ -d $C/public ] || git clone -q $PUB_URL $C/public || fail "the public repository could not be downloaded"
+[ -d $C/public ] || git clone -q -c core.symlinks=false $PUB_URL $C/public || fail "the public repository could not be downloaded"
 git -C $C/public fetch -q && git -C $C/public checkout -q -f -B main origin/main
 echo "public: $(node tools/everywhere.mjs $C/public $SINCE)"
 if [ -n "$(git -C $C/public status --porcelain)" ]; then
