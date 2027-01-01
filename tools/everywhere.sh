@@ -21,9 +21,7 @@ LAST=$(cat $C/last 2>/dev/null)
 exec >> $LOG 2>&1
 echo "=== $(date '+%F %T') ${LAST:0:7} -> ${NEW:0:7}"
 fail() { echo "STOPPED: $1"; echo $NEW > $C/failed; osascript -e "display notification \"$1\" with title \"Gire kit: copies not updated\"" ; exit 1; }
-MSG="Brand kit ${NEW:0:7}: logos and colours in step
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+MSG="Brand kit ${NEW:0:7}: logos and colours in step"
 
 # clean copies
 [ -d $C/kit ] || git clone -q -c core.symlinks=false $KIT_URL $C/kit || fail "the kit could not be downloaded"
@@ -47,9 +45,7 @@ node tools/everywhere.mjs --same || fail "the kit was edited in an app beyond co
 node tools/check.mjs || fail "the kit has mistakes"
 # the browser draws a few pixels differently each time: pictures count only with a change beside them
 if [ -n "$(git status --porcelain | grep -v '\.png$')" ]; then
-  git add -A && git commit -qm "Rebuilt from the kit's values
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" && git push -q origin main || fail "the rebuilt kit could not be pushed"
+  git add -A && git commit -qm "Rebuilt from the kit's values" && git push -q origin main || fail "the rebuilt kit could not be pushed"
   NEW=$(git rev-parse HEAD)
 else git checkout -q -f .; fi
 SINCE=(); [ -n "$LAST" ] && SINCE=(--from $LAST)
